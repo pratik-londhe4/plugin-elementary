@@ -8,86 +8,70 @@
 </p>
 
 <p align="center">
-  The starting template for a WordPress <b>features plugin</b>: the plugin that
-  holds a site's backend functionality — post types, taxonomies, blocks, REST
-  endpoints, settings and admin pages, shortcodes, user roles, WP-Cron jobs and
-  WP-CLI commands.
+  Starter for a WordPress features plugin: the plugin that holds a site's
+  post types, taxonomies, blocks, REST endpoints, settings and admin pages,
+  shortcodes, user roles, cron jobs and WP-CLI commands.
 </p>
 
 ---
 
-This skeleton gives a new client plugin its structure, working examples, asset pipeline, checks and CI, so a project starts from a tested baseline instead of an empty folder.
+A new client plugin starts from this repository's structure, examples, asset build, checks and CI. It depends on:
 
-It builds on two shared rtCamp libraries and uses a third for CI:
+- [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) (Composer): the base classes, loaders and utilities that every class in `inc/` builds on. Its API is documented in [its own docs](https://github.com/rtCamp/wp-primitives/tree/v2.1.0/docs).
+- [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) (npm): `npm run init`, `npx wp-tooling add`, the shared lint configs and the release scripts.
+- [`rtCamp/wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows): the reusable CI jobs that `.github/workflows/test-measure.yml` calls.
 
-- [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) (Composer, runtime): the registration system, `Abstract*` base classes, loaders and utilities that every class in `inc/` extends.
-- [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) (npm, development): the `npm run init` setup wizard, the `npx wp-tooling add` feature scaffolder, the shared lint configs and release scripts.
-- [`rtCamp/wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows): the reusable lint, test and build CI that `.github/workflows/test-measure.yml` calls.
-
-The skeleton documents what it provides and how to build on it. The framework's API and lifecycle are documented in [its own docs](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/index.md), and these guides link there where needed.
-
-> This is a **template**. `Project Name` / `project-name` / `Project_Name` are placeholders; `npm run init` renames them to your project.
+`Project Name`, `project-name` and `Project_Name` are placeholders; `npm run init` renames them.
 
 ## Get started
-
-Create a new plugin with Composer, or clone this repository:
 
 ```bash
 composer create-project rtcamp/plugin-elementary my-plugin
 ```
 
-Then follow [Getting Started](docs/getting-started.md): prerequisites, getting the skeleton, installing, naming the plugin, and seeing it running in a local WordPress site. It takes about fifteen minutes.
+Or clone this repository. Then follow [Getting Started](docs/getting-started.md) to install, name the plugin and run it in a local WordPress site.
 
 ## What is included
 
-- **Infrastructure** that stays in every project: bootstrap and loader, asset registration, theme-overridable templates and components, a shared logger, an encryption service, activation and deactivation handling, and PHPUnit, PHPCS, PHPStan, ESLint and Stylelint setups.
-- **Twelve example sets**, one per feature domain (post types, taxonomies, blocks, REST, WP-CLI, cron, settings pages, admin pages, user roles, shortcodes, cache, transients). Each is a working, tested reference you keep or remove at setup.
-- **Optional development features**: HMR live reload (on by default), Tailwind CSS, and Dev Tools runtime telemetry over MCP.
+- Infrastructure every project keeps: bootstrap and loader, asset registration, overridable templates and components, a logger, an encryption service, activation and deactivation handling, and PHPUnit, PHPCS, PHPStan, ESLint and Stylelint configs.
+- Twelve example sets, one per feature area: post types, taxonomies, blocks, REST, WP-CLI, cron, settings pages, admin pages, user roles, shortcodes, cache and transients. Each has tests. Init keeps or removes each set.
+- Two optional development features: HMR live reload (on by default) and Tailwind CSS.
 
-See [Included features](docs/features.md) for where each one lives and how to see it working.
+[Included features](docs/features.md) says where each one lives.
 
-## Choose your next task
+## Documentation
 
-| I want to… | Read |
+| Task | Guide |
 | --- | --- |
 | Name the plugin and choose what ships | [Initialization](docs/initialization.md) |
-| Run WordPress locally, check a change, build for delivery | [Local development](docs/local-development.md) |
-| See what the skeleton already provides | [Included features](docs/features.md) |
-| Generate a feature with the CLI or AI | [Scaffolding](docs/scaffolding.md) |
+| Run WordPress locally, check a change, build a zip | [Local development](docs/local-development.md) |
+| See what the starter provides | [Included features](docs/features.md) |
+| Generate a class with its test | [Scaffolding](docs/scaffolding.md) |
 | Add blocks, scripts or styles | [Blocks and assets](docs/blocks-and-assets.md) |
-| Extend the plugin by hand | [Development guide](DEVELOPMENT.md) |
-| Contribute to this skeleton | [Contributing](CONTRIBUTING.md) |
-
-The full documentation index is [docs/index.md](docs/index.md).
-
-## AI tooling
+| Write a class by hand | [Development guide](DEVELOPMENT.md) |
+| Contribute to this starter | [Contributing](CONTRIBUTING.md) |
 
 [AGENTS.md](AGENTS.md) holds the conventions for coding assistants; `CLAUDE.md` imports it. The skills in [`.claude/skills/`](.claude/skills/) run init (`/init`), add a class with its tests (`/scaffold`) and add tooling (`/setup`). The Copilot prompts in [`.github/prompts/`](.github/prompts/) point to the same skills. [`.github/copilot-instructions.md`](.github/copilot-instructions.md) holds the instructions for Copilot code review.
 
 ## Folder structure
 
 ```
-project-name-features.php   # entry: constants → Autoloader::autoload() → Main::get_instance()
-inc/                        # PSR-4 root: Project_Name\Features\ → inc/
-├── Autoloader.php          # loads vendor/autoload.php; admin notice instead of a fatal if missing
-├── Main.php                # Main::CLASSES — the list of everything the plugin loads
-├── Core/                   # always loaded: Assets, PluginSetup, Components, Templates, Encryption, Logger
-├── Helpers/                # stateless static utilities (Util)
-└── Modules/                # one module per feature domain, concrete classes in the matching subfolder
-    ├── PostTypes/  Taxonomies/  Blocks/  Shortcodes/
-    ├── REST/  CLI/  Cron/
-    ├── Settings/  Admin/  Roles/
-    └── Cache/  Transients/
-src/{blocks,css,js}/        # editable sources → assets/build/ (generated)
-templates/                  # theme-overridable PHP templates
-tests/{php,js}/             # PHPUnit (mirrors inc/) and Jest
-bin/                        # init wrapper, scaffold config, block scaffolder, helper scripts
-docs/                       # these guides; docs/internal/ is for skeleton maintainers
-.github/                    # CI caller, issue/PR templates, Copilot instructions and prompts
-vendor/rtcamp/wp-primitives/ # the framework (Composer-managed; never edit)
+project-name-features.php    # entry: constants, Autoloader::autoload(), Main::get_instance()
+inc/                         # PSR-4 root: Project_Name\Features\ is inc/
+  Autoloader.php             # loads vendor/autoload.php; shows an admin notice if it is missing
+  Main.php                   # Main::CLASSES lists everything the plugin loads
+  Core/                      # always loaded: Assets, PluginSetup, Components, Templates, Encryption, Logger
+  Helpers/Util.php           # static helpers
+  Modules/                   # one module per feature area; its classes are in the matching folder
+src/{blocks,css,js}/         # sources, built into assets/build/
+templates/                   # templates a theme can override
+tests/php/                   # PHPUnit, one <Name>Test.php per module or core class
+tests/js/                    # Jest
+bin/                         # init wrapper, scaffold config, block scaffolder, helper scripts
+docs/                        # these guides; docs/internal/ is for maintainers of this starter
 ```
 
-Some of these folders hold examples that initialization can remove; see [Included features](docs/features.md#supplied-examples).
+Init can remove the example folders; see [Included features](docs/features.md#supplied-examples).
 
 ## License
 

@@ -1,24 +1,20 @@
-# Contributing to the Plugin Elementary
+# Contributing to Plugin Elementary
 
-Thanks for improving the skeleton. Changes here reach every client plugin created from it, so keep them general, tested and documented.
-
-This guide is for work on the skeleton itself. If you are building a client plugin from it, start with [Getting Started](docs/getting-started.md).
+This guide is for changes to the starter itself. Every plugin created from it inherits them, so keep changes general, tested and documented. To build a client plugin, start with [Getting Started](docs/getting-started.md).
 
 ## Before you start
 
-- Open or find an [issue](https://github.com/rtCamp/plugin-elementary/issues) describing the change.
-- Check where the change belongs. Framework behaviour belongs in [`wp-primitives`](https://github.com/rtCamp/wp-primitives), the init or scaffold engine in [`wp-tooling`](https://github.com/rtCamp/wp-tooling), and CI jobs in [`wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows). See [what this repository owns](docs/internal/maintenance.md#what-this-repository-owns).
-- Branch from `main` and open your pull request against it.
+- Open or find an [issue](https://github.com/rtCamp/plugin-elementary/issues) for the change.
+- Framework behaviour belongs in [`wp-primitives`](https://github.com/rtCamp/wp-primitives), the init and scaffold engine in [`wp-tooling`](https://github.com/rtCamp/wp-tooling), and CI jobs in [`wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows). See [what this repository owns](docs/internal/maintenance.md#what-this-repository-owns).
+- Branch from `main` and open the pull request against it.
 
-## Development setup
+## Setup
 
-Follow [Getting Started](docs/getting-started.md) steps 1 and 2 to clone and install, **but do not run `npm run init` in your working copy**: the skeleton must keep its `Project Name` placeholders. Test init in a separate disposable clone. Then use [Local development](docs/local-development.md) for the environment, watchers and checks.
-
-For init markers, adding example sets or features, dependency work and release validation, use the [maintainer guidance](docs/internal/README.md).
+Follow steps 1 and 2 of [Getting Started](docs/getting-started.md), but don't run `npm run init` in your working copy: the starter has to keep its `Project Name` placeholders. Test init in a separate throwaway clone. [Local development](docs/local-development.md) covers the environment, watchers and checks, and the [maintainer guidance](docs/internal/README.md) covers init markers, example sets, dependencies and release validation.
 
 ## Before you open a pull request
 
-Run the checks in [Local development](docs/local-development.md#check-a-change); all must pass:
+These must pass:
 
 ```bash
 npm run test:php
@@ -29,21 +25,11 @@ npm run lint:js
 npm run lint:css
 ```
 
-Then:
+- If you changed an example, a module, `Main::CLASSES` or `bin/scaffold.config.js`, run init in a throwaway clone ([release validation](docs/internal/maintenance.md#release-validation)).
+- If you changed something a developer sees, update the guide that describes it. Don't edit `CHANGELOG.md`; release-please writes it.
+- If you changed a command, a path or a convention, update `AGENTS.md` and the skill that uses it.
 
-- If you changed an example, a module, `Main::CLASSES` or `bin/scaffold.config.js`, validate init in a disposable clone (see [release validation](docs/internal/maintenance.md#release-validation)).
-- If you changed behaviour a developer sees, update the guide that describes it. Don't edit `CHANGELOG.md`: release-please writes it from the PR title.
-- If you changed the `init` or `scaffold` workflow, update both the Claude skill and the Copilot prompt.
-
-## Pull request checklist
-
-- [ ] Tests cover new or changed behaviour (written first).
-- [ ] The checks above pass.
-- [ ] Documentation is updated.
-- [ ] Placeholders (`Project Name` / `project-name` / `Project_Name`) are intact.
-- [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced by the commit-message hook), and so does the PR title (checked by `pr-title.yml`): pull requests are squash-merged, and the title becomes the commit on `main` and the changelog entry.
-
-Use the pull request template and describe how you verified the change.
+Pull requests are squash-merged, so the PR title becomes the commit on `main` and the changelog entry. It must follow [Conventional Commits](https://www.conventionalcommits.org/); `pr-title.yml` checks it, and the commit-message hook checks your commits.
 
 ## License
 

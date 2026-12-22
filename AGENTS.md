@@ -17,7 +17,7 @@ Starter for an rtCamp WordPress features plugin, built on [`rtcamp/wp-primitives
 - `inc/Modules/<Domain>.php` extends `AbstractModule`; its `get_classes()` lists the classes in `inc/Modules/<Domain>/`. `CLI` is the exception: it only loads under WP-CLI and lists its commands in `CLI::get_commands()`.
 - `inc/Core/`: services that are always loaded. `inc/Helpers/Util.php`: static helpers, including accessors for the logger, encryption and templates.
 - `src/` builds into `assets/build/` (generated, gitignored). `templates/` holds templates a theme can override.
-- `tests/php/`: one `<Module>Test.php` per module, extending `Tests\TestCase`.
+- `tests/php/`: one `<Name>Test.php` per module or core class, extending `Tests\TestCase`.
 
 PSR-4: `Project_Name\Features\` is `inc/`, `Project_Name\Features\Tests\` is `tests/php/`.
 
