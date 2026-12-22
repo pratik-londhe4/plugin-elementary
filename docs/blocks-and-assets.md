@@ -1,17 +1,17 @@
 # Blocks and assets
 
-How the plugin builds scripts, styles and blocks, and how each output reaches WordPress. For running the watchers see [Local development](local-development.md#edit-source-and-see-the-result); for the loader API see the framework's [`AssetLoader` reference](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/loaders.md#assetloader).
+How the plugin builds scripts, styles and blocks, and how each output reaches WordPress. For running the watchers see [Local development](local-development.md#edit-source-and-see-the-result); for the loader API see the framework's [`AssetLoader` reference](https://github.com/rtCamp/wp-primitives/blob/v2.1.0/docs/loaders.md#assetloader).
 
-Names below use an initialized **Acme Content** project (`acme-content-features` text domain and handle prefix).
+Names are for a plugin initialized as Acme Content (`acme-content-features` text domain and handle prefix).
 
 ## Two builds
 
-| Script | Config | Source → output |
+| Script | Config | Source and output |
 | --- | --- | --- |
-| `build:assets` / `start:assets` | [`webpack.config.js`](../webpack.config.js) (extends `@wordpress/scripts`) | `src/css/**` → `assets/build/css/`, `src/js/**` → `assets/build/js/`, `src/js/modules/**` → `assets/build/js/modules/` (ES modules) |
-| `build:blocks` / `start:blocks` | `@wordpress/scripts` default; [`webpack.blocks.config.js`](../webpack.blocks.config.js) for the dev server | `src/blocks/<block>/` → `assets/build/blocks/<block>/` |
+| `build:assets` / `start:assets` | [`webpack.config.js`](../webpack.config.js) (extends `@wordpress/scripts`) | `src/css/**` to `assets/build/css/`, `src/js/**` to `assets/build/js/`, `src/js/modules/**` to `assets/build/js/modules/` (ES modules) |
+| `build:blocks` / `start:blocks` | `@wordpress/scripts` default; [`webpack.blocks.config.js`](../webpack.blocks.config.js) for the dev server | `src/blocks/<block>/` to `assets/build/blocks/<block>/` |
 
-`npm run build:dev` and `npm run build:prod` run both. Every file in `src/js` and `src/css` becomes its own entry, and the output mirrors the folder structure (`src/js/admin/reports.js` → `assets/build/js/admin/reports.js`). Files and folders starting with `_` are skipped, so use `_partial.scss` for imports. Each script build also writes a `*.asset.php` manifest that `AssetLoader` reads for dependencies and version.
+`npm run build:dev` and `npm run build:prod` run both. Every file in `src/js` and `src/css` becomes its own entry, and the output mirrors the folder structure (`src/js/admin/reports.js` becomes `assets/build/js/admin/reports.js`). Files and folders starting with `_` are skipped, so use `_partial.scss` for imports. Each script build also writes a `*.asset.php` manifest that `AssetLoader` reads for dependencies and version.
 
 ## Scripts and styles
 
@@ -25,7 +25,7 @@ Names below use an initialized **Acme Content** project (`acme-content-features`
 | `tailwind` | `src/css/tailwind.css` | Enqueued on the frontend when the Tailwind feature is on; see [Tailwind](tailwind.md). |
 | `@acme-content-features/module` | `src/js/modules/module.js` | Script module with an `@wordpress/interactivity` dependency, enqueued on the frontend. |
 
-`register_script()` and `register_style()` return `false` when the built file is missing, so a missing build never prints a broken tag. They also raise a `_doing_it_wrong` notice (visible with `WP_DEBUG`), which is why `Assets` checks `has_asset()` before registering optional entries such as `editor`.
+`register_script()` and `register_style()` return `false` when the built file is missing, so no broken tag is printed. They also raise a `_doing_it_wrong` notice (visible with `WP_DEBUG`), so `Assets` checks `has_asset()` before registering optional entries such as `editor`.
 
 ### Add a script for one screen
 
@@ -53,20 +53,20 @@ public function enqueue( string $hook_suffix ): void {
 }
 ```
 
-Keep enqueues conditional per screen, and never print inline `<script>` or `<style>` from PHP.
+Enqueue only on the screens that need it, and don't print inline `<script>` or `<style>` from PHP.
 
 ## Blocks
 
-There are two ways a block reaches WordPress, and the difference decides where you register it.
+A block is registered one of two ways, which decides where you add it.
 
 | Kind | Examples | Server rendering | Register it in |
 | --- | --- | --- | --- |
-| **Metadata block**: registered straight from its built `block.json` | `example-block` (static), `example-block-interactive` (Interactivity API, `render.php` + `view.js`) | None, or a `render.php` file referenced in `block.json` | Add the folder name to `Assets::STATIC_BLOCKS` in `inc/Core/Assets.php` |
-| **Class-based dynamic block**: an `AbstractBlock` subclass | `example-block-dynamic` with `Modules/Blocks/ExampleDynamicBlock.php` | The class's `render()` method; the example renders `templates/block-templates/example-block-dynamic.php` through `Util::templates()` | Add the class to `Modules\Blocks::get_classes()` |
+| Metadata block, registered from its built `block.json` | `example-block` (static), `example-block-interactive` (Interactivity API, `render.php` + `view.js`) | None, or a `render.php` file referenced in `block.json` | Add the folder name to `Assets::STATIC_BLOCKS` in `inc/Core/Assets.php` |
+| Dynamic block with a class, an `AbstractBlock` subclass | `example-block-dynamic` with `Modules/Blocks/ExampleDynamicBlock.php` | The class's `render()` method; the example renders `templates/block-templates/example-block-dynamic.php` through `Util::templates()` | Add the class to `Modules\Blocks::get_classes()` |
 
-Choose a class when rendering needs plugin services, several templates, or unit tests of the render logic; `render.php` is enough for simple markup. Both kinds build from `src/blocks/<block>/` into `assets/build/blocks/<block>/`. Because rendered templates go through the template loader, a theme can override them from `<theme>/acme-content-features/block-templates/`.
+Use a class when rendering needs plugin services, several templates or unit tests; `render.php` is enough for simple markup. Both kinds build from `src/blocks/<block>/` into `assets/build/blocks/<block>/`. Templates rendered through the template loader can be overridden from `<theme>/acme-content-features/block-templates/`.
 
-`AbstractBlock`'s lifecycle and overridable methods (`get_block_dir()`, `get_block_args()`) are in the framework's [block reference](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/abstracts.md#abstractblock).
+`AbstractBlock`'s lifecycle and overridable methods (`get_block_dir()`, `get_block_args()`) are in the framework's [block reference](https://github.com/rtCamp/wp-primitives/blob/v2.1.0/docs/abstracts.md#abstractblock).
 
 ### Create a block
 
@@ -77,7 +77,7 @@ Choose a class when rendering needs plugin services, several templates, or unit 
 
 Run `npm run build:dev` (or keep `npm start` running) and insert the block in the editor. For block editor Fast Refresh while editing components, see [Live reload and block HMR](hmr.md).
 
-For `block.json`, attributes, supports and the Interactivity API themselves, use the WordPress [Block Editor Handbook](https://developer.wordpress.org/block-editor/).
+For `block.json`, attributes, supports and the Interactivity API, see the [Block Editor Handbook](https://developer.wordpress.org/block-editor/).
 
 ## Troubleshooting
 
