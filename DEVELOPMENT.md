@@ -21,7 +21,7 @@ The plugin sits on two layers. `vendor/rtcamp/wp-primitives/` is the upstream [f
 
 Namespaces follow PSR-4 from `inc/`: directory segments match namespace segments and the file name matches the class (`Acme_Content\Features\Modules\PostTypes\Book` → `inc/Modules/PostTypes/Book.php`). Do not add `classmap` autoloading.
 
-Every PHP file starts with `declare( strict_types = 1 );`, uses full parameter and return types, carries `@package` / `@since` docblocks, and uses `static::` rather than `self::`. The full rule set, including the security rules below, is in [AGENTS.md](AGENTS.md) and [`.github/instructions/`](.github/instructions/).
+Every PHP file starts with `declare( strict_types = 1 );`, uses full parameter and return types, and carries `@package` / `@since` docblocks. Classes are `final` by default. PHPCS requires `self::` inside a `final` class, and exception and error classes written fully qualified (`\WP_Error`) without a `use` import. [AGENTS.md](AGENTS.md) lists the other conventions.
 
 ## How a class gets loaded
 

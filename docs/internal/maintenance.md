@@ -11,8 +11,8 @@ The skeleton is a consumer of three shared repositories. Fix a problem where it 
 | Concern | Owner | In this repo |
 | --- | --- | --- |
 | Registration system, `Abstract*` classes, loaders, utilities | [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) | Consumed through `vendor/`. `inc/Core/*` are thin subclasses. |
-| PHP review rules (`framework-php.instructions.md`) | `wp-primitives` | Generated into `.github/instructions/` by `npm run sync-ai`. Never edit the generated copy. |
-| Plugin structure rules (`structure.instructions.md`), `AGENTS.md` | This repo | Edit here. |
+| PHP review rules (`primitives-php.instructions.md`) | `wp-primitives` | Copied into `.github/instructions/` by `npm run sync-ai`. Never edit the copy. |
+| `AGENTS.md`, `.github/copilot-instructions.md`, skills and prompts | This repo | Edit here. |
 | Init engine, scaffold catalogue, release scripts, Git hooks | [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) | `bin/init.js` wraps the engine; `bin/scaffold.config.js` configures it. |
 | PHPCS / PHPStan / ESLint / Stylelint rules | `rtcamp/wp-phpcs`, `rtcamp/wp-phpstan`, `@rtcamp/eslint-config`, `@rtcamp/stylelint-config` (all from wp-tooling) | `phpcs.xml.dist`, `phpstan.neon.dist`, `eslint.config.mjs`, `.stylelintrc.json` extend them. |
 | CI jobs | [`rtCamp/wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows) | `.github/workflows/test-measure.yml` is a thin caller pinned to a ref. |
@@ -52,7 +52,7 @@ Rules that keep init working for every downstream project:
 2. Add `tests/php/<Module>Test.php`.
 3. Add the module to `Main::CLASSES` inside a `// wp:example:<key>` pair, and wrap any other coupled code in the same pair.
 4. Add `capability( '<key>', '<Label>', '<Category>', { module: '<Module>', strip: [ ... ] } )` to `examples.groups`.
-5. Update [features.md](../features.md#supplied-examples), [initialization.md](../initialization.md#capability-keys), the README summary, the capability table in `.claude/skills/init/SKILL.md`, and `.github/prompts/init.prompt.md`.
+5. Update [features.md](../features.md#supplied-examples), [initialization.md](../initialization.md#capability-keys) and the README summary.
 6. Validate removal and keep in a disposable clone (see below).
 
 ### Add an optional feature
@@ -97,7 +97,7 @@ The release pull request is opened with `GITHUB_TOKEN`, so GitHub starts no work
 
 | Dependency | Where it is declared | When bumping |
 | --- | --- | --- |
-| `rtcamp/wp-primitives` | `composer.json` (`^2.0`), `composer.lock` | Run `composer update rtcamp/wp-primitives -W`, then `npm run sync-ai` to refresh the generated instructions. Update every pinned docs link (`grep -rn "wp-primitives/blob/v" README.md DEVELOPMENT.md docs`) to the new tag, and review the framework's changelog for anything the examples or docs must follow. |
+| `rtcamp/wp-primitives` | `composer.json` (`^2.0`), `composer.lock` | Run `composer update rtcamp/wp-primitives -W`, then `npm run sync-ai` and commit the refreshed `.github/instructions/primitives-php.instructions.md`. Update every pinned docs link (`grep -rn "wp-primitives/blob/v" README.md DEVELOPMENT.md docs`) to the new tag, and review the framework's changelog for anything the examples or docs must follow. |
 | `@rtcamp/wp-tooling`, lint configs | `package.json` (`^` ranges on the npm registry), `package-lock.json` | Run `npm update @rtcamp/wp-tooling` (and the configs) to move the lock, then re-run init and scaffold validation. |
 | `webpack-dev-server` | `package.json` (`6.0.0` in `devDependencies`, and `overrides` pointing at it) | Pinned below 6.1.0, whose client compares the dev server's combined hash from the two `--experimental-modules` compilers strictly against the page's own hash, so the block editor reloads in a loop under `npm start`. The `overrides` entry alone would nest the pin under `@wordpress/scripts`, where `webpack-cli` cannot find it, so both lines stay. Remove both once a release after 6.1.0 handles multi-compiler hashes, then check that an edit to a block's `edit.js` hot-applies without a reload. |
 | Coding standards | `composer.json` (`rtcamp/wp-phpcs`, `rtcamp/wp-phpstan`) | `composer update rtcamp/wp-phpcs rtcamp/wp-phpstan`; fix or baseline new findings in a separate commit. |
@@ -131,11 +131,9 @@ When done, restore only the dependency source lines and regenerate the affected 
 
 ## Keeping AI tooling in step
 
-- [`AGENTS.md`](../../AGENTS.md) is the canonical convention file. `CLAUDE.md` and `.github/copilot-instructions.md` only point to it.
-- `init` and `scaffold` exist twice, as Claude skills (`.claude/skills/<name>/SKILL.md`) and Copilot prompts (`.github/prompts/<name>.prompt.md`). A behaviour change to one must land in the other in the same pull request.
-- `.claude/skills/setup/` is a generic bootstrap skill shipped with `wp-tooling`; it has no Copilot counterpart and is not a personalization path.
-- Skill eval cases live in `.claude/skills/<name>/evals/evals.json`. Update the expectations when a skill's behaviour changes.
-- Skills must follow the base guardrails in `AGENTS.md` (no history- or remote-affecting Git, package managers only with consent, local graph refresh only).
+- [`AGENTS.md`](../../AGENTS.md) holds the conventions. `CLAUDE.md` only imports it, and `.github/copilot-instructions.md` adds the code review rules.
+- The workflows live once, in `.claude/skills/<name>/SKILL.md`. The Copilot prompts in `.github/prompts/` link to them, so only the skill needs editing.
+- When a command, path or PHPCS rule changes, update `AGENTS.md` in the same pull request.
 
 ## Documentation publishing
 
@@ -155,10 +153,6 @@ node /path/to/action-docusaurus-build/cli.mjs build \
 ```
 
 The builder fails on broken internal links and missing repository files. Also check external links, anchors and the root Markdown pages, which it does not fully cover. Update incoming links whenever a page moves.
-
-## Knowledge graph
-
-See [knowledge-graph.md](knowledge-graph.md). In short: contributors refresh their local copy with `graphify update .` and never commit it; the committed cross-repo baseline is rebuilt by a maintainer.
 
 ## Temporary procedures
 

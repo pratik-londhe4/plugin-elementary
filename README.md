@@ -62,13 +62,7 @@ The full documentation index is [docs/index.md](docs/index.md).
 
 ## AI tooling
 
-Setup and feature scaffolding are also available through AI assistants, kept in step across tools:
-
-- **Claude Code:** skills in [`.claude/skills/`](.claude/skills/) — `/init` (set up or manage the plugin) and `/scaffold` (add one feature, test first). `/setup` is a generic tooling bootstrapper and does not replace `/init`.
-- **GitHub Copilot:** matching `/init` and `/scaffold` prompts in [`.github/prompts/`](.github/prompts/).
-- **Any assistant:** [AGENTS.md](AGENTS.md) is the tool-agnostic source of conventions; `CLAUDE.md` and `.github/copilot-instructions.md` point to it.
-
-A committed knowledge graph in [`graphify-out/`](graphify-out/) lets assistants query the code's structure instead of reading it all; see [docs/internal/knowledge-graph.md](docs/internal/knowledge-graph.md).
+[AGENTS.md](AGENTS.md) holds the conventions for coding assistants; `CLAUDE.md` imports it. The skills in [`.claude/skills/`](.claude/skills/) run init (`/init`), add a class with its tests (`/scaffold`) and add tooling (`/setup`). The Copilot prompts in [`.github/prompts/`](.github/prompts/) point to the same skills. [`.github/copilot-instructions.md`](.github/copilot-instructions.md) holds the instructions for Copilot code review.
 
 ## Folder structure
 

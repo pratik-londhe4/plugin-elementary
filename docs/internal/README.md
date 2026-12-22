@@ -12,10 +12,6 @@ The [maintenance guide](maintenance.md) covers:
 - Publishing and checking this documentation.
 - Temporary procedures and known gaps.
 
-Related pages:
-
-- [Knowledge graph](knowledge-graph.md): installing graphify, querying the graph, and who refreshes the committed baseline.
-
 Documentation and validation results must identify the skeleton commit and the installed dependency revisions. The guides target `main` and changes built on it; do not assume a separately installed dependency checkout behaves the same.
 
 ## Temporary procedure status

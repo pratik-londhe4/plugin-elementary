@@ -48,7 +48,7 @@ npm install
 
 All dependencies install from public registries: `rtcamp/wp-primitives` and the coding standards from Packagist, and `@rtcamp/wp-tooling` and the lint configs from npm. No token or sibling checkout is needed.
 
-`npm install` also installs two Git hooks (a commit-message check and a pre-commit hook that runs lint-staged) and runs `npm run sync-ai`, which copies the framework's review rules into `.github/instructions/`. Resolve installation errors before continuing; see [initialization troubleshooting](initialization.md#troubleshooting).
+`npm install` also installs two Git hooks: a commit-message check and a pre-commit hook that runs lint-staged. Resolve installation errors before continuing; see [initialization troubleshooting](initialization.md#troubleshooting).
 
 ## 3. Personalize
 
