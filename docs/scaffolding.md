@@ -111,8 +111,6 @@ Code should read the same whoever, or whatever, writes it:
 - **Verified, not just formatted.** The AI route writes the test first and runs it, then PHPCBF → PHPCS → PHPStan.
 - **No drift between developers.** Registration, wiring and lifecycle come from the [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/abstracts.md) abstracts, so the structure is identical whoever generates it; review can focus on the logic.
 
-The conventions these gates enforce are listed in [AGENTS.md](../AGENTS.md).
-
 ## Verify and continue
 
 With the environment running, confirm `wp post-type list` includes `book`, the Book editor shows a Genre panel, and the REST route rejects a non-administrator and creates a draft for an administrator. Commit once the tests and checks pass.

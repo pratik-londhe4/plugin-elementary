@@ -121,8 +121,6 @@ The shipped `.distignore`:
 /*.config.js
 /*.config.mjs
 /*.dist
-/AGENTS.md
-/CLAUDE.md
 /CONTRIBUTING.md
 /DEVELOPMENT.md
 /README.md

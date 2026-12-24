@@ -69,7 +69,7 @@ Alternatively, open the clone in Claude Code and ask:
 
 Use one route. The AI route can also run step 2 for you if you start it first.
 
-> **Using a different AI assistant?** `/init` and `/scaffold` are Claude Code skills, with matching Copilot prompts in `.github/prompts/`. [AGENTS.md](../AGENTS.md) is the tool-agnostic source of truth; with another tool, describe the task and use the CLI route.
+> **Using a different AI assistant?** `/init` and `/scaffold` are Claude Code skills, with matching Copilot prompts in `.github/prompts/`. With another tool, describe the task and use the CLI route.
 
 Review the result. For Acme Content you should see:
 

@@ -56,7 +56,7 @@ graphify merge-graphs \
 graphify cluster-only . --no-label --no-viz   # refresh GRAPH_REPORT.md
 ```
 
-This leaves a `graphify-out/` folder in each sibling; remove those yourself if you do not want them. Review the graph and report diff in its own pull request. AI assistants must not run the merge or the `/graphify . --update` subagent (see `AGENTS.md`).
+This leaves a `graphify-out/` folder in each sibling; remove those yourself if you do not want them. Review the graph and report diff in its own pull request. AI assistants must not run the merge or the `/graphify . --update` subagent.
 
 ## Optional: semantic layer
 

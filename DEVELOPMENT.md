@@ -21,7 +21,7 @@ The plugin sits on two layers. `vendor/rtcamp/wp-primitives/` is the upstream [f
 
 Namespaces follow PSR-4 from `inc/`: directory segments match namespace segments and the file name matches the class (`Acme_Content\Features\Modules\PostTypes\Book` → `inc/Modules/PostTypes/Book.php`). Do not add `classmap` autoloading.
 
-Every PHP file starts with `declare( strict_types = 1 );`, uses full parameter and return types, carries `@package` / `@since` docblocks, and uses `static::` rather than `self::`. The full rule set, including the security rules below, is in [AGENTS.md](AGENTS.md) and [`.github/instructions/`](.github/instructions/).
+Every PHP file starts with `declare( strict_types = 1 );`, uses full parameter and return types, carries `@package` / `@since` docblocks, and uses `static::` rather than `self::`. The full rule set, including the security rules below, is in [`.github/instructions/`](.github/instructions/).
 
 ## How a class gets loaded
 

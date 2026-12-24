@@ -12,7 +12,7 @@ The skeleton is a consumer of three shared repositories. Fix a problem where it 
 | --- | --- | --- |
 | Registration system, `Abstract*` classes, loaders, utilities | [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) | Consumed through `vendor/`. `inc/Core/*` are thin subclasses. |
 | PHP review rules (`framework-php.instructions.md`) | `wp-primitives` | Generated into `.github/instructions/` by `npm run sync-ai`. Never edit the generated copy. |
-| Plugin structure rules (`structure.instructions.md`), `AGENTS.md` | This repo | Edit here. |
+| Plugin structure rules (`structure.instructions.md`) | This repo | Edit here. |
 | Init engine, scaffold catalogue, release scripts, Git hooks | [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) | `bin/init.js` wraps the engine; `bin/scaffold.config.js` configures it. |
 | PHPCS / PHPStan / ESLint / Stylelint rules | `rtcamp/wp-phpcs`, `rtcamp/wp-phpstan`, `@rtcamp/eslint-config`, `@rtcamp/stylelint-config` (all from wp-tooling) | `phpcs.xml.dist`, `phpstan.neon.dist`, `eslint.config.mjs`, `.stylelintrc.json` extend them. |
 | CI jobs | [`rtCamp/wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows) | `.github/workflows/test-measure.yml` is a thin caller pinned to a ref. |
@@ -131,11 +131,10 @@ When done, restore only the dependency source lines and regenerate the affected 
 
 ## Keeping AI tooling in step
 
-- [`AGENTS.md`](../../AGENTS.md) is the canonical convention file. `CLAUDE.md` and `.github/copilot-instructions.md` only point to it.
 - `init` and `scaffold` exist twice, as Claude skills (`.claude/skills/<name>/SKILL.md`) and Copilot prompts (`.github/prompts/<name>.prompt.md`). A behaviour change to one must land in the other in the same pull request.
 - `.claude/skills/setup/` is a generic bootstrap skill shipped with `wp-tooling`; it has no Copilot counterpart and is not a personalization path.
 - Skill eval cases live in `.claude/skills/<name>/evals/evals.json`. Update the expectations when a skill's behaviour changes.
-- Skills must follow the base guardrails in `AGENTS.md` (no history- or remote-affecting Git, package managers only with consent, local graph refresh only).
+- Skills must follow the base guardrails: no history- or remote-affecting Git, package managers only with consent, local graph refresh only.
 
 ## Documentation publishing
 

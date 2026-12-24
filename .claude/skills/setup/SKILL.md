@@ -358,7 +358,7 @@ If the developer's request is clear enough that a fact can be read unambiguously
 
 ## Hard prohibitions
 
-You **must never** (BASE, see AGENTS.md guardrails):
+You **must never** (BASE):
 
 - Run history/remote `git`/`gh` at all (commit, push, `branch -D`, `reset --hard`, PR, issue comment, `gh secret set`); print them as developer actions. `git clone`/`checkout` for setup are fine.
 - Do a destructive operation outside this plugin directory (cloning a NEW sibling is additive and OK; deleting/overwriting existing out-of-repo files is not).
