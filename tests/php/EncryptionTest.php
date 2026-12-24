@@ -35,8 +35,8 @@ final class EncryptionTest extends TestCase {
 	}
 
 	/**
-	 * Without PROJECT_NAME_FEATURES_ENCRYPTION_KEY the service falls back to the
-	 * keyless framework Encryptor, which refuses to encrypt.
+	 * A keyless framework Encryptor refuses to encrypt. The service falls back to
+	 * it when PROJECT_NAME_FEATURES_ENCRYPTION_KEY is missing.
 	 */
 	public function test_missing_key_throws(): void {
 		$this->expectException( \RuntimeException::class );

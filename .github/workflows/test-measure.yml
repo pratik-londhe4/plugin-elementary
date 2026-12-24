@@ -2,8 +2,8 @@ name: Test and Measure
 
 # Thin caller of the wp-ci.yml orchestrator in rtCamp/wp-shared-workflows
 # (scaffold: ci/test-measure). It runs lint, JS tests, the PHP x WP test
-# matrix, build and the build-artifact gate, each only when relevant files
-# change. @v1 follows compatible v1.x releases.
+# matrix and build, skipping jobs whose files didn't change. @v1 follows
+# compatible v1.x releases.
 # Source: https://github.com/rtCamp/wp-shared-workflows/blob/v1/.github/workflows/wp-ci.yml
 
 on:

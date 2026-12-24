@@ -8,7 +8,7 @@
 /**
  * External dependencies
  */
-// `quiet: true` hides dotenv's banner on every rebuild.
+// `quiet: true` hides dotenv's "injected env" log line.
 require( 'dotenv' ).config( { path: '.env.local', quiet: true } );
 
 /**

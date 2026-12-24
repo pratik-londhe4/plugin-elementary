@@ -8,7 +8,8 @@
 # The "Shared" sections match the other rtCamp framework repositories
 # (wp-shared-workflows, wp-primitives, wp-tooling, theme-elementary) apart from
 # the BC descriptions; change all five together. Release notes come from pull
-# request titles, so labels are for triage only.
+# request titles, so labels don't affect them. The autorelease labels at the end
+# are used by release-please.
 
 # --- Shared: type ------------------------------------------------------------
 - name: "Type: Bug"

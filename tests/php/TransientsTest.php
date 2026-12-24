@@ -17,8 +17,9 @@ use rtCamp\WPPrimitives\Utils\Transients as FrameworkTransients;
 /**
  * Class TransientsTest
  *
- * On a cache miss get_remote_payload() calls example.com, so these tests
- * pre-seed the namespaced transient and cover only the cached read path.
+ * On a cache miss get_remote_payload() calls example.com, so its test pre-seeds
+ * the namespaced transient and covers only the cached read. The other tests
+ * check namespacing and delete through the framework Transients wrapper.
  */
 final class TransientsTest extends TestCase {
 

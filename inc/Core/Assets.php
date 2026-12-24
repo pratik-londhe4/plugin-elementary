@@ -69,7 +69,7 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Enqueue the BrowserSync client script for local live reload.
 	 *
-	 * Runs only in the `local` environment with HMR on and DISABLE_BS unset.
+	 * Runs only in the `local` environment, with HMR on and DISABLE_BS off.
 	 * Define PROJECT_NAME_FEATURES_BROWSER_SYNC_URL to override the client URL
 	 * (for remote or proxied setups).
 	 */
@@ -242,10 +242,10 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Register a classic script and point it at the plugin's JS translations.
 	 *
-	 * Skipped when the script doesn't depend on wp-i18n, so it isn't loaded for
-	 * nothing. Block scripts don't need this: register_block_type() takes the
-	 * textdomain from block.json, and WordPress 6.9+ finds the JSON files in the
-	 * path load_plugin_textdomain() registers.
+	 * Translations are only set when the script depends on wp-i18n, so a script
+	 * without strings doesn't pull in wp-i18n. Block scripts don't need this:
+	 * register_block_type() takes the textdomain from block.json, and WordPress
+	 * 6.9+ finds the JSON files in the path load_plugin_textdomain() registers.
 	 *
 	 * @param string $handle   Script handle.
 	 * @param string $filename Asset path relative to assets/build, without the extension.

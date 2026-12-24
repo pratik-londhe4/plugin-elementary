@@ -48,7 +48,7 @@
 				<element value="project_name_features"/>
 				<element value="PROJECT_NAME_FEATURES"/>
 				<element value="Project_Name\Features"/>
-				<!-- Some example slugs (role, shortcode) use the shorter `project_name` prefix. -->
+				<!-- Also allows the shorter `project_name` prefix. No current hook, constant or global needs it. -->
 				<element value="project_name"/>
 			</property>
 		</properties>

@@ -3,8 +3,8 @@ name: Release (skeleton)
 # release-please keeps a release pull request open from the Conventional Commit subjects merged
 # to main. Merging it tags vX.Y.Z and publishes the GitHub release with the changelog entry.
 #
-# GITHUB_TOKEN opens the release pull request, so no workflows run on it; that is why neither
-# check is required. A GitHub App token below would give it CI runs.
+# GITHUB_TOKEN opens the release pull request, so no workflows run on it. That is why the tests
+# and the PR title check are not required checks. A GitHub App token below would give it CI runs.
 #
 # This releases the skeleton itself from .github/release-starter/. Init cleanup removes both.
 

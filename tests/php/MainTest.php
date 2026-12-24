@@ -20,7 +20,7 @@ final class MainTest extends TestCase {
 	/**
 	 * The bootstrap class autoloads under its FQN.
 	 *
-	 * Catches PSR-4 or namespace breakage before anything else.
+	 * A cheap check for PSR-4 or namespace breakage.
 	 */
 	public function test_main_class_exists(): void {
 		$this->assertTrue( class_exists( Main::class ) );
