@@ -72,7 +72,8 @@ For `wp/rest`, `--name` is the route segment and the class name is derived from 
 
 Each command writes the class and a test stub. Its JSON output lists the class under `engine.wrote` and the test under `ai.tests`. The `ai.wiring` block is a suggested snippet only; nothing outside the new files is edited. Then:
 
-1. Register each class in its module. For the book post type, in `inc/Modules/PostTypes.php`:
+1. The templates import the framework as `rtCamp\WPPrimitives\...`, but this plugin prefixes it with Strauss. In each generated file, change every `rtCamp\WPPrimitives\` reference to `Acme_Content\Features\Vendor\rtCamp\WPPrimitives\` (your `extra.strauss.namespace_prefix` from `composer.json`, followed by `rtCamp\WPPrimitives\`). The unprefixed name does not autoload.
+2. Register each class in its module. For the book post type, in `inc/Modules/PostTypes.php`:
 
    ```php
    use Acme_Content\Features\Modules\PostTypes\Book;
@@ -86,8 +87,8 @@ Each command writes the class and a test stub. Its JSON output lists the class u
    ```
 
    Do the same for `Genre` in `inc/Modules/Taxonomies.php` and `BookImportController` in `inc/Modules/REST.php`. If the suggested snippet names a different file or pattern (the catalogue is generic), follow this skeleton's module pattern instead.
-2. Add failing assertions to the generated test (for example `post_type_exists( 'book' )`, `taxonomy_exists( 'genre' )`, the REST route's permission and draft status) and run it: `npm run test:php -- --filter BookTest`.
-3. Implement the logic, rerun the test, then run `composer format`, `composer lint` and `composer phpstan`.
+3. Add failing assertions to the generated test (for example `post_type_exists( 'book' )`, `taxonomy_exists( 'genre' )`, the REST route's permission and draft status) and run it: `npm run test:php -- --filter BookTest`.
+4. Implement the logic, rerun the test, then run `composer format`, `composer lint` and `composer phpstan`.
 
 ## AI route
 
