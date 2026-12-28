@@ -40,6 +40,17 @@
             "ignore": [
                 "szepeviktor/phpstan-wordpress"
             ]
+        },
+        "strauss": {
+            "target_directory": "vendor",
+            "namespace_prefix": "Project_Name\\Features\\Vendor\\",
+            "classmap_prefix": "Project_Name_Features_",
+            "packages": [
+                "rtcamp/wp-primitives"
+            ],
+            "optimize_autoloader": false,
+            "include_modified_date": false,
+            "include_author": false
         }
     },
     "autoload": {
@@ -53,6 +64,8 @@
         }
     },
     "scripts": {
+        "prefix-namespaces": "@php bin/prefix-namespaces.php",
+        "post-autoload-dump": "@prefix-namespaces",
         "format": "phpcbf",
         "lint": "phpcs",
         "phpstan": "phpstan analyse --memory-limit=1G",

@@ -1,6 +1,6 @@
 # AGENTS.md: Plugin Elementary
 
-This is the skeleton for WordPress plugins built on `rtcamp/wp-primitives`. `Project Name`, `project-name` and `Project_Name` are placeholders that `npm run init` replaces, so never report one as an error.
+This is the skeleton for WordPress plugins built on `rtcamp/wp-primitives`, which Strauss prefixes to `Project_Name\Features\Vendor\rtCamp\WPPrimitives` in the gitignored `vendor/`. `Project Name`, `project-name` and `Project_Name` are placeholders that `npm run init` replaces, so never report one as an error.
 
 Read what the task needs:
 

@@ -14,8 +14,8 @@ namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Modules\CLI;
 use Project_Name\Features\Modules\CLI\Healthcheck;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
 use ReflectionMethod;
-use rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
 
 /**
  * Class CLITest

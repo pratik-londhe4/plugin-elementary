@@ -76,7 +76,7 @@ final class SettingsTest extends TestCase {
 	 */
 	public function test_example_is_settings_page_instance(): void {
 		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage',
+			'Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage',
 			new ExampleSettingsPage()
 		);
 	}

@@ -66,7 +66,7 @@ final class AdminTest extends TestCase {
 	 */
 	public function test_example_is_admin_page_instance(): void {
 		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractAdminPage',
+			'Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractAdminPage',
 			new ExampleAdminPage()
 		);
 	}

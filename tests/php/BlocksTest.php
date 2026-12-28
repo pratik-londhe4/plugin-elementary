@@ -48,7 +48,7 @@ final class BlocksTest extends TestCase {
 	 */
 	public function test_extends_framework_abstract_block(): void {
 		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractBlock',
+			'Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractBlock',
 			new ExampleDynamicBlock()
 		);
 	}

@@ -78,7 +78,7 @@ final class RolesTest extends TestCase {
 	 */
 	public function test_example_is_user_role_instance(): void {
 		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole',
+			'Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole',
 			new ExampleUserRole()
 		);
 	}
