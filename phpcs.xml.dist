@@ -106,6 +106,8 @@
 	<exclude-pattern>/assets/build/js/*.asset.php</exclude-pattern>
 	<exclude-pattern>*/.github/*</exclude-pattern>
 	<exclude-pattern>*/.lando/*</exclude-pattern>
+	<!-- Build scripts that run outside WordPress. -->
+	<exclude-pattern>/bin/*</exclude-pattern>
 
 	<!-- Exclude wordpress dir if using Lando -->
 	<exclude-pattern>/wordpress/*</exclude-pattern>

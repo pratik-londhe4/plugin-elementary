@@ -45,7 +45,7 @@ final class ShortcodesTest extends TestCase {
 	 */
 	public function test_extends_framework_abstract_shortcode(): void {
 		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractShortcode',
+			'Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractShortcode',
 			new ExampleShortcode()
 		);
 	}

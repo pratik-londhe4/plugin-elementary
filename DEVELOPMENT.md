@@ -139,7 +139,7 @@ declare( strict_types = 1 );
 
 namespace Acme_Content\Features\Modules\PostTypes;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
+use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
 
 /**
  * Class Book
@@ -214,7 +214,7 @@ Then `inc/Modules/Taxonomies/Genre.php`. `get_object_types()` is what attaches i
 namespace Acme_Content\Features\Modules\Taxonomies;
 
 use Acme_Content\Features\Modules\PostTypes\Book;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
+use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
 
 final class Genre extends AbstractTaxonomy {
 	public static function get_slug(): string {
@@ -248,7 +248,7 @@ When a feature fits no existing module, for example a publisher feed integration
    namespace Acme_Content\Features\Modules;
 
    use Acme_Content\Features\Modules\Integrations\PublisherFeed;
-   use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
+   use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
 
    final class Integrations extends AbstractModule {
    	protected function get_classes(): array {

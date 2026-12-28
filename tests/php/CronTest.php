@@ -11,8 +11,8 @@ namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Modules\Cron;
 use Project_Name\Features\Modules\Cron\ExampleCronJob;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 use ReflectionMethod;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CronTest
