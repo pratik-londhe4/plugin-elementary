@@ -5,7 +5,7 @@ description: Set up this cloned plugin-elementary into a named project, or manag
 
 # /init
 
-Copilot equivalent of the Claude `init` skill. Keep it in step with [`.claude/skills/init/SKILL.md`](../../.claude/skills/init/SKILL.md). Read [`AGENTS.md`](../../AGENTS.md) first for conventions and guardrails.
+Copilot equivalent of the Claude `init` skill. Keep it in step with [`.claude/skills/init/SKILL.md`](../../.claude/skills/init/SKILL.md).
 
 Two jobs: **bootstrap + setup** a fresh clone into a real plugin, or **manage** an already-set-up project. This prompt is a thin front end for `npm run init` - don't reimplement what the engine already asks for.
 
@@ -64,7 +64,7 @@ npm run init -- --features=hmr --yes        # exact enabled set (empty = none)
 - Tailwind enabled → developer runs `npm install` (added `src/css/tailwind.css`, `postcss.config.js`, pinned `@rtcamp/tailwind-config`).
 - Suggest `composer dump-autoload`.
 - If you hand-edited PHP under `inc/`, run `composer format` → `composer lint` → `composer phpstan` and resolve every finding. Never silence a real issue; if unclear, STOP and ask.
-- Refresh the LOCAL knowledge graph with `graphify update .`. Never commit `graphify-out/graph.json`, and never run the cross-repo `/graphify . --update` or `merge-graphs`. If not installed, say so in one line; do not block. See `AGENTS.md` (graphify).
+- Refresh the LOCAL knowledge graph with `graphify update .`. Never commit `graphify-out/graph.json`, and never run the cross-repo `/graphify . --update` or `merge-graphs`. If not installed, say so in one line; do not block.
 - Report: new identity, capabilities removed/kept, features toggled, outstanding developer actions.
 
 ## Capability model
