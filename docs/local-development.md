@@ -91,9 +91,9 @@ npm run build:prod
 npm run release:zip        # writes dist/project-name-features-<version>.zip
 ```
 
-Keep Composer scripts enabled: the `post-autoload-dump` script prefixes wp-primitives, and a `vendor/` installed with `--no-scripts` makes the plugin fatal. The wp-shared-workflows build and deploy workflows pass `--no-scripts` by default, so override their Composer flags if you use them.
-
 If your host deploys from a build step or a site repository instead, run the first two commands there.
+
+Keep Composer scripts enabled: the `post-autoload-dump` script prefixes wp-primitives, and without it the plugin causes a fatal error on load. The first run downloads Strauss from GitHub, so the build needs network access. The wp-shared-workflows build and deploy workflows install with `--no-scripts`, so set their `build-command` to `composer prefix-namespaces && npm run build:prod`.
 
 ### What goes in the zip
 
