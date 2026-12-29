@@ -38,14 +38,14 @@ final class ExampleShortcode extends AbstractShortcode {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * @param array       $atts Shortcode attributes.
-	 * @param string|null $content Shortcode inner content.
+	 * @param array<string, mixed> $atts    Shortcode attributes.
+	 * @param string|null          $content Shortcode inner content.
 	 *
 	 * @return string Rendered shortcode output.
 	 */
 	protected function render( array $atts, ?string $content ): string {
-		$title = sanitize_text_field( (string) $atts['title'] );
-		$count = absint( $atts['count'] );
+		$title = isset( $atts['title'] ) && is_string( $atts['title'] ) ? sanitize_text_field( $atts['title'] ) : '';
+		$count = isset( $atts['count'] ) ? absint( $atts['count'] ) : 0;
 
 		ob_start();
 		?>

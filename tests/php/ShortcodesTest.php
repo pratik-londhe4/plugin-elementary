@@ -115,4 +115,39 @@ final class ShortcodesTest extends TestCase {
 		// count=1 renders the singular item line.
 		$this->assertStringContainsString( 'Showing 1 example item.', $output );
 	}
+
+	/**
+	 * A non-string title from the shortcode_atts filter renders no heading.
+	 */
+	public function test_non_string_title_renders_no_heading(): void {
+		( new ExampleShortcode() )->register_shortcode();
+
+		add_filter(
+			'shortcode_atts_' . self::TAG,
+			static function ( array $atts ): array {
+				$atts['title'] = [ 'Hello' ];
+
+				return $atts;
+			}
+		);
+
+		$output = do_shortcode( '[' . self::TAG . ' title="Hello"]' );
+
+		$this->assertStringNotContainsString( '<h2>', $output );
+		$this->assertStringContainsString( 'Showing 5 example items.', $output );
+	}
+
+	/**
+	 * Attributes removed by the shortcode_atts filter render as empty values.
+	 */
+	public function test_missing_attributes_render_as_empty_values(): void {
+		( new ExampleShortcode() )->register_shortcode();
+
+		add_filter( 'shortcode_atts_' . self::TAG, '__return_empty_array' );
+
+		$output = do_shortcode( '[' . self::TAG . ' title="Hello" count="3"]' );
+
+		$this->assertStringNotContainsString( '<h2>', $output );
+		$this->assertStringContainsString( 'Showing 0 example items.', $output );
+	}
 }

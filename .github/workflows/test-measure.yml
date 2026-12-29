@@ -35,6 +35,7 @@ jobs:
       test-php-exclude: '[]'
       lint-js-files-command: npm run lint:js:files
       lint-css-files-command: npm run lint:css:files
+      enable-phpstan: true
       test-js-runner: vitest
       # The default, ^2, doesn't count .jsx and .mjs files as JS, so CI would skip them.
       wp-tooling-ref: ^3.0.0
