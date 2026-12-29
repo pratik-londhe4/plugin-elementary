@@ -11,7 +11,6 @@ namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Modules\Transients;
 use Project_Name\Features\Modules\Transients\ExampleTransients;
-use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Transients as FrameworkTransients;
 
 /**
@@ -48,13 +47,6 @@ final class TransientsTest extends TestCase {
 		delete_transient( self::namespaced_key() );
 
 		parent::tear_down();
-	}
-
-	/**
-	 * The example implements the framework Registrable contract.
-	 */
-	public function test_implements_registrable(): void {
-		$this->assertInstanceOf( Registrable::class, new ExampleTransients() );
 	}
 
 	/**

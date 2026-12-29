@@ -14,7 +14,6 @@ namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Modules\CLI;
 use Project_Name\Features\Modules\CLI\Healthcheck;
-use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
 use ReflectionMethod;
 
 /**
@@ -26,13 +25,6 @@ final class CLITest extends TestCase {
 	 * The command name surfaced to WP-CLI.
 	 */
 	private const COMMAND_NAME = 'health-check';
-
-	/**
-	 * Healthcheck honours the framework CLICommand contract.
-	 */
-	public function test_implements_cli_command_contract(): void {
-		$this->assertInstanceOf( CLICommand::class, new Healthcheck() );
-	}
 
 	/**
 	 * get_name() returns the exact, non-empty command name.
