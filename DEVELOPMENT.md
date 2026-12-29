@@ -4,7 +4,7 @@ This guide shows how to extend the plugin by hand: where new code belongs, which
 
 Run commands from the plugin directory. The examples use an initialized plugin named **Acme Content**: namespace `Acme_Content\Features`, tests namespace `Acme_Content\Features\Tests`, text domain `acme-content-features`. Replace them with the values in your own `composer.json` and plugin header.
 
-The plugin sits on two layers. `vendor/rtcamp/wp-primitives/` is the upstream [framework](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/index.md): the registration system, abstract base classes, loaders and utilities, installed by Composer. `inc/` is everything project-specific. Never edit `vendor/`; it is overwritten on the next `composer install`, and framework changes belong in the framework repository.
+The plugin sits on two layers. `vendor-prefixed/rtcamp/wp-primitives/` is the upstream [framework](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/index.md): the registration system, abstract base classes, loaders and utilities, installed by Composer. `inc/` is everything project-specific. Never edit `vendor-prefixed/`; it is overwritten on the next `composer install`, and framework changes belong in the framework repository.
 
 ## Before adding code
 

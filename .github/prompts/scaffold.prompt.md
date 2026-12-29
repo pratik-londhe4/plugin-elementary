@@ -37,7 +37,7 @@ Checklist: happy path, edge cases (empty/missing/boundary), error paths (invalid
 ```bash
 npx wp-tooling add <category>/<slug> --non-interactive --json --<input>=<value> ...
 ```
-Apply project-sampled conventions (class suffix, sub-namespace, vendor prefix, build dir). Rewrite `rtCamp\WPPrimitives\` references that aren't already prefixed, in generated files, `ai.wiring` snippets and code adapted from them, to the Strauss prefix (JSON-decoded `extra.strauss.namespace_prefix` in `composer.json` + `rtCamp\WPPrimitives\`). `--dry-run` to preview. Multi-kind order: `wp/module` for any missing kind-module first, then artifacts in dependency order; re-read `ai.wiring` after each call. Result: `{ scaffold, engine, developer, ai, warnings }`.
+Apply project-sampled conventions (class suffix, sub-namespace, vendor prefix, build dir). `--dry-run` to preview. Multi-kind order: `wp/module` for any missing kind-module first, then artifacts in dependency order; re-read `ai.wiring` after each call. Result: `{ scaffold, engine, developer, ai, warnings }`.
 
 ### 6. Process the result
 - `engine.wrote/skipped` → report. `developer.install.*` → print as copy-paste; **never run** `composer require`/`npm install`. `developer.secrets` → print as `gh secret set` checklist; **never read/write values**.
