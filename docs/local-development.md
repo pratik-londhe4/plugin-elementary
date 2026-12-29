@@ -61,7 +61,7 @@ composer lint          # PHPCS (rtCampWP ruleset)
 composer format        # PHPCBF: auto-fix what PHPCS can
 composer phpstan       # PHPStan level 5
 
-# JavaScript, CSS and package.json. An initialized plugin has no Jest tests until you add one.
+# JavaScript, CSS and package.json. Vitest runs tests under src/ and tests/js/; *.jsdom.test.jsx files get a DOM.
 npm run test:js
 npm run lint:js
 npm run lint:css
@@ -76,6 +76,8 @@ npm run lint:package-json
 npm run wp-env start -- --xdebug=coverage
 npm run test:php:coverage
 ```
+
+For JavaScript, `npm run test:js:coverage` writes `tests/logs/lcov.info` and an HTML report in `tests/logs/lcov-report/`.
 
 Unless you removed it at init, `.github/workflows/test-measure.yml` runs the same checks in CI: lint, JS tests, the PHP × WordPress test matrix (edit `php-versions` / `wp-versions` there) and the build, each gated on which files changed. The jobs themselves live in [wp-shared-workflows](https://github.com/rtCamp/wp-shared-workflows).
 
