@@ -1,6 +1,6 @@
 # AGENTS.md: Project Name Features
 
-This is a WordPress plugin built on `rtcamp/wp-primitives`. It was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary).
+This is a WordPress plugin built on `rtcamp/wp-primitives`, which Strauss prefixes with `extra.strauss.namespace_prefix` from `composer.json` in the gitignored `vendor/`. It was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary).
 
 Read what the task needs:
 
