@@ -9,9 +9,9 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Core;
 
-use rtCamp\WPPrimitives\AssetLoader;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\AssetLoader;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 
 /**
  * Class - Assets
@@ -37,8 +37,10 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
 	 * Constructor.
+	 *
+	 * @param string $env_file Path to the .env.local file read for HMR and BrowserSync settings.
 	 */
-	public function __construct() {
+	public function __construct( private readonly string $env_file = PROJECT_NAME_FEATURES_PATH . '.env.local' ) {
 		parent::__construct(
 			(string) PROJECT_NAME_FEATURES_PATH,
 			(string) PROJECT_NAME_FEATURES_URL,
@@ -156,14 +158,12 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	 * @return string|null The value, or null when not found.
 	 */
 	private function get_env_value( string $key ): ?string {
-		$env_file = PROJECT_NAME_FEATURES_PATH . '.env.local';
-
-		if ( ! is_readable( $env_file ) ) {
+		if ( ! is_readable( $this->env_file ) ) {
 			return null;
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Local dev only; reading a small project file, not remote.
-		$contents = file_get_contents( $env_file );
+		$contents = file_get_contents( $this->env_file );
 
 		if ( false === $contents ) {
 			return null;
@@ -247,8 +247,8 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	 * register_block_type() takes the textdomain from block.json, and WordPress
 	 * 6.9+ finds the JSON files in the path load_plugin_textdomain() registers.
 	 *
-	 * @param string $handle   Script handle.
-	 * @param string $filename Asset path relative to assets/build, without the extension.
+	 * @param non-empty-string $handle   Script handle.
+	 * @param string           $filename Asset path relative to assets/build, without the extension.
 	 *
 	 * @return bool Whether the script was registered.
 	 */

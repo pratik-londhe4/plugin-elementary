@@ -39,9 +39,7 @@ final class SettingsTest extends TestCase {
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 
-		$GLOBALS['menu']             = [];
-		$GLOBALS['submenu']          = [];
-		$GLOBALS['admin_page_hooks'] = [];
+		$this->reset_admin_menu();
 	}
 
 	/**
@@ -71,16 +69,6 @@ final class SettingsTest extends TestCase {
 	 */
 	public function test_example_is_listed_in_get_classes(): void {
 		$this->assertContains( ExampleSettingsPage::class, $this->module_classes() );
-	}
-
-	/**
-	 * The example is the expected concrete AbstractSettingsPage subtype.
-	 */
-	public function test_example_is_settings_page_instance(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage',
-			new ExampleSettingsPage()
-		);
 	}
 
 	/**

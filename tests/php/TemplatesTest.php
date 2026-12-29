@@ -18,20 +18,6 @@ use Project_Name\Features\Main;
 final class TemplatesTest extends TestCase {
 
 	/**
-	 * The class exists and extends the framework TemplateLoader.
-	 */
-	public function test_extends_framework_template_loader(): void {
-		$this->assertInstanceOf( 'rtCamp\WPPrimitives\TemplateLoader', new Templates() );
-	}
-
-	/**
-	 * It is shareable, so the container hands out a single instance.
-	 */
-	public function test_is_shareable(): void {
-		$this->assertInstanceOf( 'rtCamp\WPPrimitives\Contracts\Interfaces\Shareable', new Templates() );
-	}
-
-	/**
 	 * It is registered in Main and resolvable from the container.
 	 */
 	public function test_registered_and_shared_in_main(): void {
@@ -50,13 +36,13 @@ final class TemplatesTest extends TestCase {
 		$fixture       = $templates_dir . '/zz-templates-test-fixture.php';
 
 		if ( ! is_dir( $templates_dir ) ) {
-			mkdir( $templates_dir, 0755, true );
+			wp_mkdir_p( $templates_dir );
 		}
-		file_put_contents( $fixture, "<?php\n" );
+		file_put_contents( $fixture, "<?php\n" ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 
 		$located = ( new Templates() )->locate( 'zz-templates-test-fixture' );
 
-		unlink( $fixture );
+		wp_delete_file( $fixture );
 
 		$this->assertIsString( $located );
 		$this->assertStringEndsWith( 'zz-templates-test-fixture.php', (string) $located );

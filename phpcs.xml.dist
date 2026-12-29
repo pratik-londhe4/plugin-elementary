@@ -54,31 +54,21 @@
 		</properties>
 		<exclude-pattern>tests/*</exclude-pattern>
 		<exclude-pattern>src/blocks/*/render.php</exclude-pattern>
+		<exclude-pattern>/bin/*</exclude-pattern>
 	</rule>
 
-	<!-- Tests change ini settings, write temp files, fetch fixtures, override core
-	     globals and start docblocks with method names. -->
+	<!-- Scripts in bin/ run on the command line, outside WordPress and VIP. -->
+	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+
 	<rule ref="WordPress-Docs">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.PHP.IniSet">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
 	<rule ref="Generic.Commenting.DocComment.ShortNotCapital">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<!-- The empty TestCase class can't satisfy this sniff: it wants a blank line
-	     after the opening brace and none before the closing one. -->
-	<rule ref="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 
@@ -109,6 +99,7 @@
 	     How to scan.
 	     ========================================================== -->
 	<arg value="s"/>
+	<arg name="severity" value="1"/>
 	<arg name="extensions" value="php"/>
 	<file>.</file>
 
@@ -120,6 +111,7 @@
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
 	<exclude-pattern>*/build/*</exclude-pattern>
 	<exclude-pattern>/assets/build/js/*.asset.php</exclude-pattern>
 	<exclude-pattern>*/.github/*</exclude-pattern>

@@ -9,7 +9,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Roles;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole;
 
 /**
  * Class - ExampleUserRole
@@ -29,6 +29,10 @@ final class ExampleUserRole extends AbstractUserRole {
 
 	/**
 	 * {@inheritDoc}
+	 *
+	 * @todo Overloaded until AbstractUserRole::get_display_name() is typed as string.
+	 *
+	 * @return string
 	 */
 	protected function get_display_name(): string {
 		return __( 'Content Editor', 'project-name-features' );

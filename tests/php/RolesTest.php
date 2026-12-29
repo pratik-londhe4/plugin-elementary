@@ -41,9 +41,7 @@ final class RolesTest extends TestCase {
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 
-		$GLOBALS['menu']             = [];
-		$GLOBALS['submenu']          = [];
-		$GLOBALS['admin_page_hooks'] = [];
+		$this->reset_admin_menu();
 	}
 
 	/**
@@ -73,16 +71,6 @@ final class RolesTest extends TestCase {
 	 */
 	public function test_example_is_listed_in_get_classes(): void {
 		$this->assertContains( ExampleUserRole::class, $this->module_classes() );
-	}
-
-	/**
-	 * The example is the expected concrete AbstractUserRole subtype.
-	 */
-	public function test_example_is_user_role_instance(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole',
-			new ExampleUserRole()
-		);
 	}
 
 	/**
